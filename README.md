@@ -29,17 +29,28 @@ SnapshotClaw gives every OpenClaw instance a signed, Merkle-tree-backed reposito
 
 ## Installation
 
-**One-liner (recommended):**
+**For AI Agents (Claude Code, Codex, OpenClaw):**
+```bash
+# One-liner skill installation
+curl -fsSL https://raw.githubusercontent.com/kayacancode/snapshotclaw/main/install.sh | bash
+
+# Or load skill definition
+# See SKILL.md for programmatic usage
+```
+
+**For Humans:**
+
+One-liner (recommended):
 ```bash
 curl -fsSL https://raw.githubusercontent.com/kayacancode/snapshotclaw/main/install.sh | bash
 ```
 
-**Homebrew:**
+Homebrew:
 ```bash
 brew install kayacancode/snapshotclaw/snapshotclaw
 ```
 
-**npm:**
+npm:
 ```bash
 npm install -g snapshotclaw
 ```
@@ -190,19 +201,22 @@ snapshotclaw keys rotate
 
 ## For AI Agents
 
-Agents can use SnapshotClaw programmatically:
+**See [SKILL.md](./SKILL.md) for complete AI agent integration guide.**
+
+Quick example - programmatic usage with JSON output:
 
 ```bash
+# Install via one-liner
+curl -fsSL https://raw.githubusercontent.com/kayacancode/snapshotclaw/main/install.sh | bash
+
 # Create snapshot and capture the revision
 REV=$(snapshotclaw create --name "checkpoint" --json | jq -r '.rev')
 
 # Later, restore if needed
 snapshotclaw restore $REV
-```
 
-Or integrate via the install one-liner:
-```bash
-curl -fsSL https://raw.githubusercontent.com/kayacancode/snapshotclaw/main/install.sh | bash
+# Verify integrity
+snapshotclaw verify $REV --json | jq -r '.valid'
 ```
 
 ## Architecture

@@ -1,0 +1,61 @@
+{
+  "name": "install-snapshotclaw",
+  "version": "1.0.0",
+  "description": "Install SnapshotClaw - content-addressed versioning for AI agent state",
+  "author": "kayacancode",
+  "repository": "https://github.com/kayacancode/snapshotclaw",
+  "category": "infrastructure",
+  "tags": ["versioning", "backup", "openclaw", "at-protocol", "mst"],
+  "installCommand": "curl -fsSL https://raw.githubusercontent.com/kayacancode/snapshotclaw/main/install.sh | bash",
+  "verifyCommand": "snapshotclaw --version",
+  "uninstallCommands": {
+    "homebrew": "brew uninstall snapshotclaw && brew untap kayacancode/snapshotclaw",
+    "npm": "npm uninstall -g snapshotclaw"
+  },
+  "postInstall": {
+    "message": "SnapshotClaw installed successfully! Run 'snapshotclaw init' in your OpenClaw directory to get started.",
+    "quickStart": [
+      "cd ~/.openclaw  # or your OpenClaw directory",
+      "snapshotclaw init",
+      "snapshotclaw create --name 'initial-setup'",
+      "snapshotclaw list"
+    ]
+  },
+  "requirements": {
+    "platform": ["darwin", "linux"],
+    "runtime": "node >= 18.0.0 || homebrew"
+  },
+  "documentation": "https://github.com/kayacancode/snapshotclaw/blob/main/README.md",
+  "usage": {
+    "commands": {
+      "init": "Initialize SnapshotClaw for an OpenClaw instance",
+      "create": "Create a new snapshot (use --encrypt for sensitive data)",
+      "list": "List all snapshots",
+      "show": "Show snapshot details",
+      "diff": "Compare two snapshots",
+      "restore": "Restore files from a snapshot",
+      "export": "Export snapshot to CAR file",
+      "import": "Import snapshot from CAR file",
+      "sync": "Sync snapshots to/from a directory",
+      "gc": "Garbage collect unreferenced blocks",
+      "log": "Show commit history",
+      "keys": "Manage signing keys",
+      "verify": "Verify snapshot integrity and signature",
+      "config": "View/edit configuration"
+    },
+    "commonWorkflows": {
+      "backup": "snapshotclaw create --name 'pre-experiment'",
+      "restore": "snapshotclaw restore pre-experiment",
+      "offsite": "snapshotclaw export latest --out backup.car",
+      "incremental": "snapshotclaw export latest --diff previous --out incremental.car",
+      "verify": "snapshotclaw verify latest"
+    }
+  },
+  "integration": {
+    "openclaw": {
+      "setupHook": "snapshotclaw init --openclaw-dir $OPENCLAW_DIR",
+      "autoSnapshot": "snapshotclaw create --name 'auto-$(date +%Y%m%d-%H%M%S)'",
+      "verifyIntegrity": "snapshotclaw verify latest && echo 'OK' || echo 'FAILED'"
+    }
+  }
+}
